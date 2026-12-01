@@ -97,6 +97,7 @@ nav.main a:hover{background:var(--bg2)}
 .pagenav a:last-child{margin-right:36px}
 .pagenav-hint{position:absolute;right:max(0px,calc(50% - 560px));top:0;bottom:0;width:46px;z-index:2;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;background:linear-gradient(to right,rgba(10,46,40,0),#0a2e28 62%);color:#fff;font-size:24px;font-weight:700;pointer-events:none;transition:opacity .25s}
 .pagenav.at-end .pagenav-hint{opacity:0}
+@media (min-width:900px){.pagenav .wrap{flex-wrap:wrap;overflow-x:visible}.pagenav a:last-child{margin-right:0}.pagenav-hint{display:none}}
 /* Views */
 .view{display:none}
 .view.active{display:block}
