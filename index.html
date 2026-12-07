@@ -153,6 +153,31 @@ footer a{font-weight:600}
 .lp-hero{padding:30px 0 6px}
 .backlink{font-weight:700;text-decoration:none;display:inline-flex;min-height:40px;align-items:center}
 </style>
+<style>
+/* PT-370 float-stack fix (2026-12-07): on small screens this page's
+   .stickybar makes the shared embeds switch to their "docked" slots,
+   which crams the Guide, Offers & Promos and Turbo Search pills onto
+   one row (the Offers pill was truncated behind Turbo Search). Pin the
+   pills back into the two stacks the other satellite sites use -
+   Offers bottom-left above the quick-contact bar, with the Guide
+   stacked above it by the Guide's own dock coordinator, and Turbo
+   Search bottom-right - and move the page-scroll rail into the clear
+   band between the header buttons and the pill stacks so it no longer
+   overlaps the Book Online button. */
+@media(max-width:760px){
+  body .tsp-btn.tsp-docked{left:14px;transform:none;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body .tsp-panel.tsp-docked{left:14px;transform:none;bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+  body .tsq-btn.tsq-docked{right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body .tsq-panel.tsq-docked{right:12px;bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+  #tsPageSlider{top:auto;transform:none;bottom:200px;height:176px}
+}
+@media(max-width:760px) and (max-height:640px){
+  #tsPageSlider{display:none}
+}
+@media(min-width:761px) and (min-height:820px){
+  #tsPageSlider{top:max(50%,448px)}
+}
+</style>
 <link rel="stylesheet" href="/overdrive.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6633461159620783" crossorigin="anonymous"></script>
 </head>
