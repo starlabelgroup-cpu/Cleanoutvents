@@ -177,6 +177,40 @@ footer a{font-weight:600}
 @media(min-width:761px) and (min-height:820px){
   #tsPageSlider{top:max(50%,448px)}
 }
+/* P-84 (PT-374) phone-width hero clearance (2026-12-08): at 540px the
+   PT-370 stack still rested on the hero copy - the Guide pill, stacked
+   above the Offers pill by its dock coordinator, covered the lede's
+   last line ("...to the outside cap"), and the Offers pill covered
+   the price line. Two layout-only moves: (1) lift the hero block -
+   this page's own header rows, the Overdrive band's padding/gauge and
+   the hero's top spacing are tightened at phone widths so the lede
+   and the price line end higher; (2) split and lower the fixed stack -
+   the docked row drops from bottom:84px to 76px (panels 140px to
+   132px, just above the .stickybar) and the Guide pill moves to the
+   right column above Turbo Search, where the right-hand ends of the
+   lede and price lines are empty, leaving the left column one pill
+   tall (Offers only). The Guide's dock coordinator measures the
+   Offers pill and sets the Guide's bottom inline, so the Guide keeps
+   its stacked offset, now over Turbo; its cards follow it right so
+   the panel still opens over its pill. No pill overlaps another,
+   every label stays complete, the .stickybar is unchanged. */
+@media(max-width:760px){
+  .top-in{padding-top:6px;padding-bottom:6px}
+  .pagenav .wrap{padding-top:5px;padding-bottom:5px}
+  .pagenav a{min-height:34px;padding-top:6px;padding-bottom:6px}
+  body .ts-top{padding-top:8px;padding-bottom:8px}
+  body .ts-bottom{padding-top:8px;padding-bottom:8px}
+  body .ts-gauge{width:64px}
+  .hero{padding-top:10px}
+  .hero h1{margin-top:6px!important}
+  .hero .lede{margin-top:0}
+  body .tsp-btn.tsp-docked{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  body .tsp-panel.tsp-docked{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+  body .tsq-btn.tsq-docked{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  body .tsq-panel.tsq-docked{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+  body #sg-root .sg-btn{left:auto;right:14px}
+  body #sg-root .sg-card{left:auto;right:14px}
+}
 </style>
 <link rel="stylesheet" href="/overdrive.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6633461159620783" crossorigin="anonymous"></script>
