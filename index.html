@@ -6,6 +6,17 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Clean Out Vents — dryer vent cleaning in Coral Springs, Sunrise, Plantation and Fort Lauderdale. $149 first floor, $249 second floor. Mon–Sat 8am to 5pm. Call or text 954-931-7997.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clean Out Vents">
+<meta property="og:title" content="Clean Out Vents — Dryer Vent Cleaning in Broward County">
+<meta property="og:description" content="Clean Out Vents — dryer vent cleaning in Coral Springs, Sunrise, Plantation and Fort Lauderdale. $149 first floor, $249 second floor. Mon–Sat 8am to 5pm. Call or text 954-931-7997.">
+<meta property="og:url" content="https://www.cleanoutvents.com/">
+<meta property="og:image" content="https://top-speed-service-os.vercel.app/api/v1/cleanout/img/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clean Out Vents — Dryer Vent Cleaning in Broward County">
+<meta name="twitter:description" content="Clean Out Vents — dryer vent cleaning in Coral Springs, Sunrise, Plantation and Fort Lauderdale. $149 first floor, $249 second floor. Mon–Sat 8am to 5pm. Call or text 954-931-7997.">
+<meta name="twitter:image" content="https://top-speed-service-os.vercel.app/api/v1/cleanout/img/hero.webp">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -244,6 +255,34 @@ footer a{font-weight:600}
   body #sg-root .sg-card{left:auto;right:14px}
 }
 </style>
+<style>
+/* P-117 leg C (2026-12-11) D-88: anchored sections land fully below the
+   sticky header.top (top bar + green Guides bar, guides bar unchanged).
+   --ts-sticky-h is measured from the live header by the script after
+   </header>; 314px fallback covers the tallest measured header (302px
+   at ~1024px wide) + 12px clearance before that script runs. */
+/* scroll-margin alone: scroll-padding-top would stack on top of it
+   in Chrome and overshoot by a full header height (measured). */
+section[id]{scroll-margin-top:var(--ts-sticky-h,314px)}
+/* D-92 right-edge truncation: nav/brand/buttons may shrink inside the
+   padded wrap instead of running flush past its right edge. */
+.top-in>*{min-width:0}
+.brand{max-width:100%}
+nav.main{min-width:0}
+.top-call{flex:0 1 auto;text-align:center}
+@media(min-width:821px) and (max-width:960px){
+  /* Account sign-in sat flush past the right padding at 821-900px:
+     give the nav its own full row so every link wraps inside. */
+  nav.main{flex:1 1 100%;margin-left:0}
+}
+@media(min-width:761px) and (max-width:899px){
+  /* Guide pills were cut mid-label in the scroll strip at tablet
+     widths; wrap them fully there. Phone strip (<=760px) unchanged. */
+  .pagenav .wrap{flex-wrap:wrap;overflow-x:visible}
+  .pagenav a:last-child{margin-right:0}
+  .pagenav-hint{display:none}
+}
+</style>
 <link rel="stylesheet" href="/overdrive.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6633461159620783" crossorigin="anonymous"></script>
 </head>
@@ -281,6 +320,14 @@ footer a{font-weight:600}
   </div>
 </header>
 
+<script>
+/* P-117 leg C D-88: publish the sticky header's real height (it wraps
+   to different row counts by width) so anchored sections clear it. */
+(function(){var h=document.querySelector('header.top');if(!h)return;
+function set(){document.documentElement.style.setProperty('--ts-sticky-h',(h.offsetHeight+12)+'px');}
+set();window.addEventListener('resize',set);window.addEventListener('load',set);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(set);})();
+</script>
 <!-- ============ HOME ============ -->
 <main class="view" id="view-home">
   <div class="wrap hero">
