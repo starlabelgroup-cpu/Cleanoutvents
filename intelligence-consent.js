@@ -140,6 +140,18 @@ window.TSOS_IQ_PROPERTY = 'TS-WEB-005';
   function removeBar() {
     if (barEl && barEl.parentNode) barEl.parentNode.removeChild(barEl);
     barEl = null;
+    /* P-127 D-101: release reserved top space + sticky offset. */
+    if (document.body) document.body.style.paddingTop = '';
+    document.documentElement.style.removeProperty('--tsiq-h');
+  }
+  function reserveTop() {
+    /* P-127 D-101: fixed consent bar must not clip/cover the sticky
+       header — reserve its measured height and publish --tsiq-h so
+       header.top sticks fully below it on scroll (no sliver). */
+    if (barEl && document.body) {
+      document.body.style.paddingTop = barEl.offsetHeight + 'px';
+      document.documentElement.style.setProperty('--tsiq-h', barEl.offsetHeight + 'px');
+    }
   }
 
   function el(tag, className, text) {
@@ -190,6 +202,8 @@ window.TSOS_IQ_PROPERTY = 'TS-WEB-005';
     barEl.appendChild(accept);
     barEl.appendChild(decline);
     if (document.body) document.body.insertBefore(barEl, document.body.firstChild);
+    reserveTop();
+    window.addEventListener('resize', reserveTop);
   }
 
   function addFooterLink() {

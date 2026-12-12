@@ -85,7 +85,21 @@
       inner + '</a>';
   }
 
-  function fill(box) {
+  /* P-128 (2026-12-12): vent-safe audience scope for cleanoutvents.
+     The ads-os rotation served the residential "$99 diagnostic
+     credited" creative (text-residential-repair) into this site's
+     body slots (raw HTML carries no $99; the copy arrives dynamic
+     from GET /ads-os/slot). Mirror the P-116 promos-embed host
+     scope: reject any creative carrying $99/diagnostic copy and
+     re-draw from the rotation; after 8 draws leave the slot empty
+     rather than show a leaked price. */
+  function ventSafe(ad) {
+    if (!ad) return false;
+    var text = [ad.title, ad.headline, ad.subline, ad.imageAlt, ad.ctaText].join(' ');
+    return !/\$\s?99\b|diagnostic/i.test(text);
+  }
+
+  function fill(box, attempt) {
     var api = box.getAttribute('data-api') || API;
     var fromSel = box.getAttribute('data-service-from');
     var service = box.getAttribute('data-service') || '';
@@ -103,7 +117,14 @@
     if (city) qs.set('city', city);
     fetch(api + '/ads-os/slot?' + qs.toString(), { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (body) { render(box, body && body.data ? body.data : null); })
+      .then(function (body) {
+        var ad = body && body.data ? body.data : null;
+        if (ad && !ventSafe(ad)) {
+          if ((attempt || 0) < 8) { fill(box, (attempt || 0) + 1); return; }
+          ad = null;
+        }
+        render(box, ad);
+      })
       .catch(function () { /* dark on failure — the slot stays empty */ });
   }
 

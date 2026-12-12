@@ -264,6 +264,18 @@ footer a{font-weight:600}
 /* scroll-margin alone: scroll-padding-top would stack on top of it
    in Chrome and overshoot by a full header height (measured). */
 section[id]{scroll-margin-top:var(--ts-sticky-h,314px)}
+/* P-126/P-127 (2026-12-12) D-100/D-101: hero bottom padding + headline
+   max-width so Guide + Offers pills clear the headline desktop+mobile;
+   sticky header sits below the consent bar (--tsiq-h, set by
+   intelligence-consent.js) instead of sliding under it, and the
+   Book/call CTA row carries the same scroll-margin as anchored
+   sections so it clears the expanded header. Spacing only. */
+header.top{top:var(--tsiq-h,0px)}
+.cta-row,[id]{scroll-margin-top:var(--ts-sticky-h,314px)}
+.hero{padding-bottom:180px}
+.hero h1{max-width:17ch}
+@media(min-width:880px){.hero{padding-top:8px}.hero-grid{align-items:start}.top-in{padding-top:6px;padding-bottom:6px}.pagenav .wrap{padding-top:5px;padding-bottom:5px}}
+@media(max-width:760px){.hero{padding-bottom:190px}}
 /* D-92 right-edge truncation: nav/brand/buttons may shrink inside the
    padded wrap instead of running flush past its right edge. */
 .top-in>*{min-width:0}
@@ -324,8 +336,8 @@ nav.main{min-width:0}
 /* P-117 leg C D-88: publish the sticky header's real height (it wraps
    to different row counts by width) so anchored sections clear it. */
 (function(){var h=document.querySelector('header.top');if(!h)return;
-function set(){document.documentElement.style.setProperty('--ts-sticky-h',(h.offsetHeight+12)+'px');}
-set();window.addEventListener('resize',set);window.addEventListener('load',set);
+function set(){var c=document.querySelector('.tsiq-bar');document.documentElement.style.setProperty('--ts-sticky-h',(h.offsetHeight+(c?c.offsetHeight:0)+12)+'px');}
+set();window.addEventListener('resize',set);window.addEventListener('load',set);setTimeout(set,600);setTimeout(set,2000);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(set);})();
 </script>
 <!-- ============ HOME ============ -->
